@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+.DS_Store
+client/dist/
+
+# Local CCXT fork clone — use npm `ccxt` in server; do not commit full upstream tree
+ccxt/
