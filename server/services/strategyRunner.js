@@ -20,6 +20,7 @@ class StrategyRunner {
       lastError: null,
       lastResult: null,
       ticks: 0,
+      prevBreakoutSignal: undefined,
     };
     this.logs = [];
     this.maxLogs = 200;
@@ -56,6 +57,18 @@ class StrategyRunner {
       this.state.lastError = null;
       this.state.lastResult = result;
       this.state.ticks += 1;
+
+      if (strategyId === 'breakout' && result) {
+        const { maybeAutoTradeBreakout } = require('./breakoutAutoTrade');
+        await maybeAutoTradeBreakout({
+          exchangeId,
+          symbol,
+          result,
+          prevSignal: this.state.prevBreakoutSignal,
+          log: (msg) => this.log(msg),
+        });
+        this.state.prevBreakoutSignal = result.signal;
+      }
     } catch (err) {
       this.state.lastError = err.message;
       this.log(`tick error: ${err.message}`);
@@ -90,6 +103,7 @@ class StrategyRunner {
       lastError: null,
       lastResult: null,
       ticks: 0,
+      prevBreakoutSignal: undefined,
     };
 
     this.log(`Strategy "${strategyId}" started (${exchangeId} ${symbol} every ${intervalMs}ms)`);

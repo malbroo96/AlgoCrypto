@@ -159,6 +159,14 @@
   margin-bottom: 0.75rem;
 }
 
+.row.wrap {
+  align-items: flex-end;
+}
+
+.order-form {
+  margin-top: 0.75rem;
+}
+
 .ok {
   color: #8bd5a0;
   font-size: 0.9rem;
